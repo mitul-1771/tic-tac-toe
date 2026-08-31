@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * The game frame is a fixed 16:9 box scaled to fit the viewport, and `--u` is
+ * 1% of its height. Every size in the UI is a multiple of --u, so the whole
+ * interface scales proportionally from a landscape phone to a desktop instead
+ * of reflowing. Derived from vh/vw so it needs no JS and no resize listener:
+ *
+ *   frame height = min(100vh, 56.25vw)   →   --u = min(1vh, 0.5625vw)
+ */
+:root {
+  --frame-w: min(100vw, 177.7778vh);
+  --frame-h: min(100vh, 56.25vw);
+  --u: min(1vh, 0.5625vw);
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background-color: #fff9ed;
+  }
+
+  body {
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Children drag on everything; never let a stray drag select text or images. */
+  * {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  img {
+    -webkit-user-drag: none;
+    pointer-events: none;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+    line-height: 1;
+    user-select: none;
+  }
+}
+
+@layer components {
+  /* The 16:9 stage, centred in the viewport. */
+  .game-frame {
+    width: var(--frame-w);
+    height: var(--frame-h);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /*
+   * DESIGN.md forbids shadows and gradients, and asks for depth via an "offset
+   * fill": a solid dark block behind the element, which the element sinks onto
+   * when pressed. --press is the offset size.
+   */
+  .press {
+    --press: max(4px, calc(var(--u) * 0.7));
+    box-shadow: var(--press) var(--press) 0 0 #212121;
+    transition:
+      transform 90ms ease-out,
+      box-shadow 90ms ease-out,
+      background-color 120ms ease-out;
+  }
+  .press:active:not(:disabled) {
+    transform: translate(var(--press), var(--press));
+    box-shadow: 0 0 0 0 #212121;
+  }
+  .press-tint {
+    --press: max(4px, calc(var(--u) * 0.7));
+    box-shadow: var(--press) var(--press) 0 0 var(--press-color, #212121);
+    transition:
+      transform 90ms ease-out,
+      box-shadow 90ms ease-out,
+      background-color 120ms ease-out;
+  }
+  .press-tint:active:not(:disabled) {
+    transform: translate(var(--press), var(--press));
+    box-shadow: 0 0 0 0 var(--press-color, #212121);
+  }
+
+  /*
+   * Same offset fill, but driven by an ancestor's press. `:active` matches the
+   * activated element and its ancestors, never its descendants — so artwork
+   * inside a <button> cannot use .press directly and needs the button to
+   * announce the press downward.
+   */
+  .press-block {
+    --press: max(4px, calc(var(--u) * 0.7));
+    box-shadow: var(--press) var(--press) 0 0 var(--press-color, #212121);
+    transition:
+      transform 90ms ease-out,
+      box-shadow 90ms ease-out;
+  }
+  .press-host:active:not(:disabled) .press-block {
+    transform: translate(var(--press), var(--press));
+    box-shadow: 0 0 0 0 var(--press-color, #212121);
+  }
+
+  /* Item highlight when tapped or dragged, per the brief. */
+  .lift {
+    transition: transform 110ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .lift-active {
+    transform: scale(1.1);
+    outline: max(3px, calc(var(--u) * 0.5)) solid #feb300;
+    outline-offset: max(2px, calc(var(--u) * 0.3));
+    z-index: 30;
+  }
+
+  /* The dotted paper backdrop the frame sits on, from the mockups. */
+  .paper {
+    background-color: #fff9ed;
+    background-image: radial-gradient(#e7e2d6 2px, transparent 2px);
+    background-size: 32px 32px;
+  }
+}
+
+/*
+ * Strict landscape. A global CSS media query rather than a JS check, so it is
+ * impossible to get a frame of unplayable portrait layout before JS boots.
+ */
+.rotate-gate {
+  display: none;
+}
+
+@media (orientation: portrait) {
+  .game-root {
+    display: none !important;
+  }
+  .rotate-gate {
+    display: flex !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

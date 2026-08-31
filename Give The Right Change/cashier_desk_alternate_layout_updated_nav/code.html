@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="en" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;height:100%;}body{overscroll-behavior:none;overflow-x:hidden;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.game-canvas-area{aspect-ratio:16/9;width:100%;max-height:calc(100vh - 80px);margin:0 auto;position:relative;background-color:transparent;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"outline":"#8e6f75","error":"#ba1a1a","on-error":"#ffffff","tertiary-fixed-dim":"#44d8f1","primary-fixed":"#ffd9e0","on-error-container":"#93000a","background":"#fff9ed","surface-tint":"#bb0057","on-primary-container":"#fffbff","on-background":"#1d1c15","on-surface":"#1d1c15","outline-variant":"#e2bdc4","on-secondary-fixed":"#281900","secondary-container":"#feb300","secondary-fixed-dim":"#ffba38","on-primary-fixed":"#3f0019","inverse-on-surface":"#f6f0e4","on-primary-fixed-variant":"#8f0041","tertiary-fixed":"#a1efff","surface-bright":"#fff9ed","on-secondary":"#ffffff","surface-container-low":"#f9f3e7","on-primary":"#ffffff","tertiary-container":"#008091","on-tertiary-fixed-variant":"#004e59","on-secondary-fixed-variant":"#604100","surface-container-lowest":"#ffffff","primary-container":"#df1d6c","on-tertiary-container":"#f8fdff","on-secondary-container":"#6a4800","primary-fixed-dim":"#ffb1c2","inverse-primary":"#ffb1c2","on-tertiary-fixed":"#001f25","surface-container":"#f3ede1","surface-dim":"#dfd9ce","error-container":"#ffdad6","tertiary":"#006673","secondary-fixed":"#ffdeac","surface-container-high":"#ede8dc","primary":"#b70054","secondary":"#7e5700","surface":"#fff9ed","surface-container-highest":"#e7e2d6","inverse-surface":"#323029","on-tertiary":"#ffffff","on-surface-variant":"#5a4045","surface-variant":"#e7e2d6"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin-edge":"40px","gutter":"24px","button-padding-x":"32px","unit":"8px","touch-target-min":"64px","button-padding-y":"16px"},"fontFamily":{"headline-md":["Quicksand"],"body-lg":["Quicksand"],"label-lg":["Quicksand"],"headline-lg":["Quicksand"],"body-md":["Quicksand"],"display-lg":["Quicksand"],"headline-lg-mobile":["Quicksand"]},"fontSize":{"headline-md":["28px",{"lineHeight":"36px","fontWeight":"700"}],"body-lg":["24px",{"lineHeight":"32px","fontWeight":"500"}],"label-lg":["18px",{"lineHeight":"24px","letterSpacing":"0.5px","fontWeight":"700"}],"headline-lg":["36px",{"lineHeight":"44px","fontWeight":"700"}],"body-md":["20px",{"lineHeight":"28px","fontWeight":"500"}],"display-lg":["48px",{"lineHeight":"56px","fontWeight":"700"}],"headline-lg-mobile":["28px",{"lineHeight":"34px","fontWeight":"700"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface select-none"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-sm border-b-4 border-on-surface">
+<div class="h-20 w-full px-margin-edge flex items-center justify-between">
+<div class="flex items-center gap-4">
+<!-- Lives Pill -->
+<div class="bg-error-container px-4 py-2 rounded-full border-4 border-on-error-container flex items-center gap-2 shadow-[4px_4px_0_0_#93000a]">
+<span class="material-symbols-outlined text-on-error-container text-[24px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="material-symbols-outlined text-on-error-container text-[24px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="material-symbols-outlined text-on-error-container text-[24px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<!-- Score Pill -->
+<div class="bg-tertiary-container px-4 py-2 rounded-full border-4 border-on-tertiary-container flex items-center gap-2 shadow-[4px_4px_0_0_#004e59]"><span class="material-symbols-outlined text-on-tertiary-container text-[24px]" style="font-variation-settings: &quot;FILL&quot; 1;">emoji_events</span><span class="font-headline-md text-on-tertiary-container">SCORE: 450</span></div>
+<!-- Level Pill -->
+<div class="bg-secondary-container px-4 py-2 rounded-full border-4 border-on-secondary-container flex items-center gap-2 shadow-[4px_4px_0_0_#604100]">
+<span class="material-symbols-outlined text-on-secondary-container text-[24px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-headline-md text-on-secondary-container">Level 1</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<!-- Timer/Progress Bar -->
+<div class="flex items-center gap-3 bg-surface-container-highest px-6 py-2 rounded-full border-4 border-on-surface shadow-[4px_4px_0_0_#1d1c15]">
+<span class="material-symbols-outlined text-on-surface text-[24px]">schedule</span>
+<span class="font-label-lg text-on-surface uppercase tracking-wider">Hurry!</span>
+<div class="w-32 h-4 bg-surface-container-low rounded-full border-2 border-on-surface overflow-hidden">
+<div class="h-full w-2/3 bg-primary"></div>
+</div>
+</div>
+<!-- Pause Button -->
+<button class="w-14 h-14 rounded-full bg-surface-container-highest border-4 border-on-surface flex items-center justify-center shadow-[4px_4px_0_0_#1d1c15] hover:-translate-y-1 active:translate-y-1 active:shadow-none transition-all">
+<span class="material-symbols-outlined text-on-surface text-[32px]" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+</div>
+</div>
+</header><main class="w-full pt-20 flex flex-col items-center justify-center min-h-screen bg-[radial-gradient(#e7e2d6_2px,transparent_2px)] [background-size:32px_32px]"><div class="game-canvas-area max-w-[1280px] p-4"><div class="flex flex-col w-full h-full font-body-md text-on-surface relative overflow-hidden rounded-xl border-4 border-on-surface bg-surface shadow-[8px_8px_0_0_#1d1c15]">
+<!-- Background Image -->
+<div class="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat" style="background-image: url('https://lh3.googleusercontent.com/aida/AEtjO1UFCjg3WIAQtW1oGouWzc2F2ZKD38Gnb4z7cWDODvXCdCFXYnXJFLvsOVPc6JEGzwJZh0CxmjPf36mKn1FMbvX9UfiCGgrGo98usfCionlGIDCPeMC71_dC2CbEnSV-d-SDz9aW5dKbmxF8hqSJPDl8i8-uRleiwG2GeAEnurbg43w_OV4lQ_1-W1PMpcKuBCCtJxp00lcGQfJph2RTGmAcqJvVXBQxeqEX1XPUs_WlXYJtvRfNn6zHAGc');"></div>
+<!-- Dark overlay to ensure UI legibility -->
+<div class="absolute inset-0 z-0 bg-inverse-surface/40 backdrop-blur-[2px]"></div>
+<!-- Top UI Bar (Safe Zone compliant) -->
+<!-- Main Game Area: 60/40 Split -->
+<div class="relative z-10 flex-1 flex w-full h-full pt-4 pb-6 px-6 gap-6">
+<!-- Left: Cash Drawer (60%) -->
+<div class="w-[60%] flex flex-col gap-4">
+<!-- Drawer Container -->
+<div class="flex-1 bg-[#323029] rounded-xl border-4 border-on-surface shadow-[8px_8px_0_0_#1d1c15] p-4 flex flex-col gap-4">
+<!-- Notes Row -->
+<div class="grid grid-cols-4 gap-3 h-[45%]">
+<!-- ₹100 Lavender -->
+<div class="bg-[#d1c4e9] rounded-lg border-4 border-on-surface p-2 flex flex-col items-center justify-center cursor-pointer transition-transform hover:-translate-y-1 active:translate-y-1 shadow-[4px_4px_0_0_#1d1c15] active:shadow-[0_0_0_0_#1d1c15]">
+<div class="w-full h-full border-2 border-on-surface border-dashed rounded flex flex-col items-center justify-center gap-1 bg-[#ede7f6]">
+<span class="font-headline-lg text-on-surface">₹100</span>
+<div class="w-8 h-8 rounded-full border-2 border-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">account_balance</span>
+</div>
+</div>
+</div>
+<!-- ₹50 Blue -->
+<div class="bg-[#bbdefb] rounded-lg border-4 border-on-surface p-2 flex flex-col items-center justify-center cursor-pointer transition-transform hover:-translate-y-1 active:translate-y-1 shadow-[4px_4px_0_0_#1d1c15] active:shadow-[0_0_0_0_#1d1c15]">
+<div class="w-full h-full border-2 border-on-surface border-dashed rounded flex flex-col items-center justify-center gap-1 bg-[#e3f2fd]">
+<span class="font-headline-lg text-on-surface">₹50</span>
+<div class="w-8 h-8 rounded-full border-2 border-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">account_balance</span>
+</div>
+</div>
+</div>
+<!-- ₹20 Green -->
+<div class="bg-[#c8e6c9] rounded-lg border-4 border-on-surface p-2 flex flex-col items-center justify-center cursor-pointer transition-transform hover:-translate-y-1 active:translate-y-1 shadow-[4px_4px_0_0_#1d1c15] active:shadow-[0_0_0_0_#1d1c15]">
+<div class="w-full h-full border-2 border-on-surface border-dashed rounded flex flex-col items-center justify-center gap-1 bg-[#e8f5e9]">
+<span class="font-headline-lg text-on-surface">₹20</span>
+<div class="w-8 h-8 rounded-full border-2 border-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">account_balance</span>
+</div>
+</div>
+</div>
+<!-- ₹10 Brown/Orange -->
+<div class="bg-[#ffe0b2] rounded-lg border-4 border-on-surface p-2 flex flex-col items-center justify-center cursor-pointer transition-transform hover:-translate-y-1 active:translate-y-1 shadow-[4px_4px_0_0_#1d1c15] active:shadow-[0_0_0_0_#1d1c15]">
+<div class="w-full h-full border-2 border-on-surface border-dashed rounded flex flex-col items-center justify-center gap-1 bg-[#fff3e0]">
+<span class="font-headline-lg text-on-surface">₹10</span>
+<div class="w-8 h-8 rounded-full border-2 border-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">account_balance</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-2 w-full bg-[#1d1c15] rounded-full"></div>
+<!-- Coins Row -->
+<div class="grid grid-cols-4 gap-3 h-[45%]">
+<!-- ₹10 Coin -->
+<div class="bg-[#fff9ed] rounded-lg border-4 border-on-surface flex items-center justify-center relative shadow-[inset_0_4px_0_0_#dfd9ce]">
+<div class="w-16 h-16 rounded-full bg-[#fbc02d] border-4 border-[#f57f17] flex items-center justify-center shadow-[4px_4px_0_0_#f57f17] cursor-pointer active:translate-y-1 active:shadow-none transition-all">
+<span class="font-headline-md text-on-surface bg-[#fff9ed] w-8 h-8 rounded-full flex items-center justify-center border-2 border-on-surface leading-none pt-1">10</span>
+</div>
+</div>
+<!-- ₹5 Coin -->
+<div class="bg-[#fff9ed] rounded-lg border-4 border-on-surface flex items-center justify-center relative shadow-[inset_0_4px_0_0_#dfd9ce]">
+<div class="w-16 h-16 rounded-full bg-[#b0bec5] border-4 border-[#78909c] flex items-center justify-center shadow-[4px_4px_0_0_#78909c] cursor-pointer active:translate-y-1 active:shadow-none transition-all">
+<span class="font-headline-md text-on-surface bg-[#fff9ed] w-8 h-8 rounded-full flex items-center justify-center border-2 border-on-surface leading-none pt-1">5</span>
+</div>
+</div>
+<!-- ₹2 Coin -->
+<div class="bg-[#fff9ed] rounded-lg border-4 border-on-surface flex items-center justify-center relative shadow-[inset_0_4px_0_0_#dfd9ce]">
+<div class="w-14 h-14 rounded-full bg-[#b0bec5] border-4 border-[#78909c] flex items-center justify-center shadow-[4px_4px_0_0_#78909c] cursor-pointer active:translate-y-1 active:shadow-none transition-all">
+<span class="font-headline-md text-on-surface bg-[#fff9ed] w-6 h-6 rounded-full flex items-center justify-center border-2 border-on-surface leading-none pt-1 text-[16px]">2</span>
+</div>
+</div>
+<!-- ₹1 Coin -->
+<div class="bg-[#fff9ed] rounded-lg border-4 border-on-surface flex items-center justify-center relative shadow-[inset_0_4px_0_0_#dfd9ce]">
+<div class="w-12 h-12 rounded-full bg-[#b0bec5] border-4 border-[#78909c] flex items-center justify-center shadow-[4px_4px_0_0_#78909c] cursor-pointer active:translate-y-1 active:shadow-none transition-all">
+<span class="font-headline-md text-on-surface bg-[#fff9ed] w-6 h-6 rounded-full flex items-center justify-center border-2 border-on-surface leading-none pt-1 text-[16px]">1</span>
+</div>
+</div>
+</div>
+</div>
+<!-- DONE Button -->
+<button class="w-full bg-secondary-container h-20 rounded-xl border-4 border-on-surface shadow-[8px_8px_0_0_#1d1c15] flex items-center justify-center gap-4 transition-transform active:translate-y-2 active:shadow-[0_0_0_0_#1d1c15] hover:bg-secondary-fixed-dim">
+<span class="font-display-lg text-on-surface uppercase tracking-wider">Done</span>
+<span class="material-symbols-outlined text-[40px] text-on-surface" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+</div>
+<!-- Right: Customer View (40%) -->
+<div class="w-[40%] flex flex-col justify-end relative h-full">
+<!-- Amount Tag -->
+<div class="absolute top-1/4 right-0 z-30 bg-[#ffeb3b] border-4 border-on-surface shadow-[8px_8px_0_0_#1d1c15] rounded-xl px-10 py-6 rotate-12 transition-all">
+<div class="font-display-lg text-on-surface font-bold">₹45</div>
+<div class="w-4 h-4 bg-surface rounded-full border-2 border-on-surface absolute top-2 left-1/2 -translate-x-1/2 shadow-inner"></div>
+</div>
+<!-- Customer Character -->
+<div class="relative z-20 flex-1 flex justify-center items-end pb-8">
+<img alt="Customer" class="h-full object-contain object-bottom w-[80%] max-h-[400px]" src="https://lh3.googleusercontent.com/aida/AEtjO1V3Hg2BUjhU0EBfVkodvBax_PeSYvh6SuV3skYmMnxIIsfPv_Y3iDz0DhZitfOoA7saUq1ucwe7d20zRJ3oYonzF3iTwoZlhXT0L_1BjrgPSuOdsPN_DlNGrCms2m3nHdfN4nbSBuvw_EeU2NpEvwHTAUNpEU6dUzpBmzoNghWq0y8PDaBuLbcNPbGSup3guRh1yQvhURT6ABupF_GMW6rQ99RsUf0IIFBVBbwz0gB7xvyjSf1cEYzyYO4">
+</div>
+<!-- Counter Top -->
+<div class="relative z-30 w-full h-[35%] bg-tertiary-container rounded-t-2xl border-4 border-b-0 border-on-surface flex flex-col items-center justify-start pt-6 shadow-[inset_0_12px_0_0_rgba(255,255,255,0.2)]">
+<span class="font-label-lg text-on-tertiary-container uppercase tracking-widest mb-2 opacity-80">Change Tray</span>
+<!-- Recessed Change Tray -->
+<div class="w-[80%] h-[120px] bg-tertiary border-4 border-on-surface rounded-xl shadow-[inset_0_6px_0_0_#004e59] relative overflow-hidden flex flex-wrap gap-2 p-3 content-start">
+<!-- Sample Change placed in tray (Interactive feedback) -->
+<div class="w-10 h-10 rounded-full bg-[#b0bec5] border-2 border-[#78909c] flex items-center justify-center shadow-[2px_2px_0_0_#78909c] absolute top-4 left-6 rotate-12">
+<span class="font-label-lg text-on-surface bg-[#fff9ed] w-5 h-5 rounded-full flex items-center justify-center border border-on-surface leading-none pt-[2px] text-[12px]">5</span>
+</div>
+<div class="w-16 h-10 bg-[#bbdefb] rounded border-2 border-on-surface flex flex-col items-center justify-center shadow-[2px_2px_0_0_#1d1c15] absolute top-6 right-8 -rotate-6">
+<div class="w-full h-full border border-on-surface border-dashed rounded flex items-center justify-center bg-[#e3f2fd]">
+<span class="font-label-lg text-on-surface text-[14px]">₹50</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></div></main>
+
+
+</body></html>

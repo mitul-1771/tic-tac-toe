@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="en" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={theme:{extend:{"colors":{"on-secondary-container":"#004f79","primary-fixed-dim":"#ffb783","outline":"#897365","surface-container-high":"#e7e8e8","inverse-surface":"#2e3131","secondary-fixed-dim":"#92ccff","on-surface-variant":"#564337","surface-bright":"#f8f9f9","background":"#f8f9f9","on-primary-fixed-variant":"#713700","primary":"#944a00","surface":"#f8f9f9","surface-container":"#edeeee","surface-container-lowest":"#ffffff","on-primary-container":"#502600","on-secondary-fixed-variant":"#004b73","on-tertiary-container":"#6a0001","secondary-container":"#77c2ff","on-tertiary":"#ffffff","inverse-on-surface":"#f0f1f1","error-container":"#ffdad6","tertiary-container":"#ff6855","error":"#ba1a1a","on-secondary":"#ffffff","inverse-primary":"#ffb783","on-primary-fixed":"#301400","surface-container-low":"#f3f4f4","tertiary":"#b02d21","on-tertiary-fixed-variant":"#8e130c","on-error-container":"#93000a","surface-tint":"#944a00","primary-fixed":"#ffdcc5","on-tertiary-fixed":"#410000","on-secondary-fixed":"#001e31","on-error":"#ffffff","primary-container":"#e67e22","surface-container-highest":"#e1e3e3","on-surface":"#191c1c","on-background":"#191c1c","tertiary-fixed-dim":"#ffb4a9","secondary":"#006497","surface-variant":"#e1e3e3","on-primary":"#ffffff","surface-dim":"#d9dada","outline-variant":"#dcc1b1","secondary-fixed":"#cce5ff","tertiary-fixed":"#ffdad5"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin-desktop":"40px","gutter":"24px","unit":"8px","touch-target-min":"64px","margin-mobile":"16px"},"fontFamily":{"headline-lg-mobile":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"label-bold":["Plus Jakarta Sans"]},"fontSize":{"headline-lg-mobile":["28px",{"lineHeight":"34px","fontWeight":"800"}],"headline-xl":["48px",{"lineHeight":"56px","letterSpacing":"-1px","fontWeight":"800"}],"headline-lg":["32px",{"lineHeight":"40px","fontWeight":"800"}],"body-lg":["20px",{"lineHeight":"28px","fontWeight":"600"}],"label-bold":["18px",{"lineHeight":"24px","fontWeight":"800"}]}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"></head><body class="bg-secondary-fixed font-body-lg text-on-background"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b-4 border-on-secondary-fixed"></header><main class="w-full pt-20 min-h-screen flex items-center justify-center p-gutter"><div class="flex flex-col w-full h-[calc(100vh-160px)] min-h-[600px] bg-secondary-fixed relative overflow-hidden rounded-xl border-4 border-on-secondary-fixed">
+<!-- HUD -->
+<div class="absolute top-0 left-0 w-full h-16 bg-on-secondary-fixed flex items-center justify-between px-gutter z-10">
+<div class="bg-primary-container border-4 border-on-secondary-fixed rounded-full px-6 py-2 flex items-center justify-center">
+<span class="font-label-bold text-label-bold text-on-primary-container uppercase">Score: 12</span>
+</div>
+<div class="flex items-center gap-unit bg-surface-container-lowest border-4 border-on-secondary-fixed p-1 rounded-full overflow-hidden">
+<span class="material-symbols-outlined text-on-secondary-fixed text-3xl ml-2">timer</span>
+<span class="font-label-bold text-label-bold text-on-secondary-fixed uppercase mr-4">00:45s</span>
+<div class="h-6 w-32 border-2 border-on-secondary-fixed rounded-full overflow-hidden flex bg-surface-variant">
+<div class="h-full w-1/2 bg-error"></div>
+<div class="h-full w-1/2 bg-primary-container"></div>
+</div>
+</div>
+</div>
+<!-- Center Area (Airport Counter & Character) -->
+<div class="flex-1 flex flex-col items-center justify-end pb-8 relative z-0 bg-secondary-fixed-dim" data-alt="A clean flat vector illustration of an airport window looking out onto a runway. A simple 2D airplane is parked on the tarmac under a clear blue sky. Thick dark outlines and solid colors." style="background-image: url(&quot;https://lh3.googleusercontent.com/aida/AEtjO1XUq_BQFExIr-EwusgDFhvHx0o05dze__dTMW7TS43k4KE6fToncbm9fLCxpUno6C8-ouDlTFdW45fbvyiYOYRAr6EwzhB1M0gSbDN1NiDF1jziLbjbg-uXUd4DZO_aNI5N-zzqjh9YpfbhYdfPzeKq41ZNqeEiNk3BJYIH4b1h4NWOi3KNVLQWdxOxLIW4tQt5XWix_xWVHiX1H87pYVc8_O6aVyRRgA4rX5lor8m024zCCfR095eKYYRS&quot;); background-size: cover; background-position: center center;"><div class="flex w-full h-full items-end justify-between px-margin-desktop pb-8">
+  <!-- Left Side: Character & Speech Bubble -->
+  <div class="flex flex-col items-center">
+    <div class="bg-surface-container-lowest border-4 border-on-secondary-fixed rounded-2xl p-6 mb-8 relative">
+      <span class="font-headline-lg text-headline-lg text-on-surface uppercase">I am traveling to JAPAN! 🇯🇵</span>
+      <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[16px] border-l-transparent border-r-[16px] border-r-transparent border-t-[16px] border-t-on-secondary-fixed"></div>
+      <div class="absolute -bottom-[10px] left-1/2 -translate-x-1/2 w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[12px] border-t-surface-container-lowest"></div>
+    </div>
+    <img alt="Rabbit Tourist" class="w-64 h-64 object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1UkAjuH7kBtNk2v7ykv4FeBK7BQQTUuV-l-ZJabD_OqhU8uOdgZ5TwtzLKcvVuQ3ZQ6MWqLPPZfYagu9gNEWb2Sp7B1eb5p5o_hpbHGyllR2IGQ0NE_YlaiwcwrVoYOGyqoeYjFncCj-TeSNPnigdlKZN4SikxYRQVDOTpEwr_megipHswAF8usXJerCrWWf_r7Nec-6husEiQb5ddb0gB9RvTZitxigYrQL89xQ44L45RDmXw9-ctRDxrA">
+  </div>
+  
+  <!-- Right Side: Boarding Pass -->
+  <div class="relative w-96 h-48 mb-12 flex items-stretch overflow-hidden rounded-xl border-4 border-on-secondary-fixed shadow-[8px_8px_0px_0px_rgba(0,30,49,1)]">
+  <!-- Left Scalloped Edge -->
+  <div class="absolute left-[-12px] top-1/2 -translate-y-1/2 flex flex-col gap-2 z-10">
+    <div class="w-6 h-6 rounded-full bg-on-secondary-fixed border-2 border-on-secondary-fixed"></div>
+    <div class="w-6 h-6 rounded-full bg-on-secondary-fixed border-2 border-on-secondary-fixed"></div>
+    <div class="w-6 h-6 rounded-full bg-on-secondary-fixed border-2 border-on-secondary-fixed"></div>
+  </div>
+  
+  <!-- Main Section (Pale Blue) -->
+  <div class="flex-[2.5] bg-[#e0f2fe] p-4 flex flex-col justify-between relative border-r-4 border-dashed border-on-secondary-fixed">
+    <div class="flex flex-col">
+      <span class="font-label-bold text-on-secondary-fixed text-xl tracking-wider">BOARDING PASS</span>
+      <div class="mt-2 flex flex-col">
+        <span class="text-3xl font-black text-[#f59e0b] drop-shadow-[2px_2px_0px_rgba(0,30,49,1)] uppercase">&nbsp; &nbsp; To JAPAN</span>
+        <div class="mt-2 space-y-1">
+          <div class="h-1 w-3/4 bg-on-secondary-fixed/30 rounded-full"></div>
+          <div class="h-1 w-1/2 bg-on-secondary-fixed/30 rounded-full"></div>
+        </div>
+      </div>
+    </div>
+    <div class="flex justify-between items-end">
+      <div class="flex flex-col">
+        <span class="text-[10px] font-bold text-on-secondary-fixed/60 uppercase">Gate</span>
+        <span class="font-bold text-on-secondary-fixed">A1</span>
+      </div>
+      <div class="flex gap-0.5">
+        <div class="w-1 h-6 bg-on-secondary-fixed"></div>
+        <div class="w-2 h-6 bg-on-secondary-fixed"></div>
+        <div class="w-1 h-6 bg-on-secondary-fixed"></div>
+        <div class="w-1.5 h-6 bg-on-secondary-fixed"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Stub (Cyan) -->
+  <div class="flex-1 bg-[#06b6d4] p-4 flex flex-col items-center justify-around relative">
+    <span class="material-symbols-outlined text-on-secondary-fixed text-4xl">flight_takeoff</span>
+    <div class="w-12 h-10 bg-[#f97316] border-2 border-on-secondary-fixed rounded-sm relative">
+      <div class="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-2 border-2 border-on-secondary-fixed rounded-t-sm"></div>
+      <div class="absolute top-2 left-2 w-1 h-6 bg-on-secondary-fixed/20"></div>
+    </div>
+  </div>
+
+  <!-- Right Scalloped Edge -->
+  <div class="absolute right-[-12px] top-1/2 -translate-y-1/2 flex flex-col gap-2 z-10">
+    <div class="w-6 h-6 rounded-full bg-on-secondary-fixed border-2 border-on-secondary-fixed"></div>
+    <div class="w-6 h-6 rounded-full bg-on-secondary-fixed border-2 border-on-secondary-fixed"></div>
+    <div class="w-6 h-6 rounded-full bg-on-secondary-fixed border-2 border-on-secondary-fixed"></div>
+  </div>
+</div>
+</div></div>
+<!-- Bottom Area (Gebby's Desk & Currency Buttons) -->
+<div class="h-[30%] min-h-[200px] w-full bg-outline-variant border-t-4 border-on-secondary-fixed p-gutter flex items-center justify-center relative z-20 group">
+<div class="grid grid-cols-3 md:grid-cols-6 gap-gutter w-full max-w-5xl">
+<!-- Dollar -->
+<button class="bg-secondary-container border-4 border-on-secondary-fixed rounded-2xl aspect-square flex items-center justify-center hover:translate-y-1 active:translate-y-2 transition-transform peer/button">
+<span class="font-headline-xl text-headline-xl text-on-secondary-fixed text-6xl md:text-8xl">$</span>
+</button>
+<!-- Yen -->
+<button class="bg-primary-container border-4 border-on-secondary-fixed rounded-2xl aspect-square flex items-center justify-center hover:translate-y-1 active:translate-y-2 transition-transform peer/button">
+<span class="font-headline-xl text-headline-xl text-on-secondary-fixed text-6xl md:text-8xl">¥</span>
+</button>
+<!-- Euro -->
+<button class="bg-tertiary-container border-4 border-on-secondary-fixed rounded-2xl aspect-square flex items-center justify-center hover:translate-y-1 active:translate-y-2 transition-transform peer/button">
+<span class="font-headline-xl text-headline-xl text-on-secondary-fixed text-6xl md:text-8xl">€</span>
+</button>
+<!-- Pound -->
+<button class="bg-primary-fixed border-4 border-on-secondary-fixed rounded-2xl aspect-square flex items-center justify-center hover:translate-y-1 active:translate-y-2 transition-transform peer/button">
+<span class="font-headline-xl text-headline-xl text-on-secondary-fixed text-6xl md:text-8xl">£</span>
+</button>
+<!-- Rupee -->
+<button class="bg-secondary-fixed-dim border-4 border-on-secondary-fixed rounded-2xl aspect-square flex items-center justify-center hover:translate-y-1 active:translate-y-2 transition-transform peer/button">
+<span class="font-headline-xl text-headline-xl text-on-secondary-fixed text-6xl md:text-8xl">₹</span>
+</button>
+<!-- Baht -->
+<button class="bg-tertiary-fixed-dim border-4 border-on-secondary-fixed rounded-2xl aspect-square flex items-center justify-center hover:translate-y-1 active:translate-y-2 transition-transform peer/button">
+<span class="font-headline-xl text-headline-xl text-on-secondary-fixed text-6xl md:text-8xl">฿</span>
+</button>
+</div>
+<div class="pointer-events-none absolute bottom-0 right-0 w-64 h-64 z-50 transition-all duration-300 ease-out opacity-0 group-hover:opacity-100" id="gebby-paw-overlay"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuydAsj1qnm54UpJY5MTn79BVotnW1HkB385VrTpN6A_YebbYcWqIcyrsIo-U-QR_YwF1pga167rdFayVVRokAle_mBfVYrEKkUT93VQRSnruSeL1p6Bw5NpdQPXS1LljxAyeZVBt7dnpS9LS3BEHsKdNVlDIsq0bBbY_tgQ3cfxNI0fVFUojn-kUn52eaGRQr89QnPVo6YV7g0wR6f5UpKJBNjUkJ8dxW9Uu2FOIui23z2gN5a9gfqQ" alt="Gebby's Paw" class="w-full h-full object-contain transform rotate-[-15deg] translate-y-12 translate-x-12"></div></div>
+</div></main><footer class="w-full bg-surface-container py-gutter border-t-4 border-on-secondary-fixed"><div class="w-full px-margin-mobile lg:px-margin-desktop flex flex-col md:flex-row items-center justify-between gap-unit"><div class="font-label-bold text-label-bold text-on-surface-variant uppercase">Travel with Gebby © 2024</div><div class="flex gap-gutter"></div></div></footer>
+
+</body></html>

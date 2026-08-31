@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+  }
+  /* Dynamic viewport units, so the layout tracks the visible area as mobile
+     browser chrome slides in and out. With plain 100% the bottom of the page sat
+     underneath Safari's landscape toolbar — which is exactly where the
+     slingshot lives. */
+  @supports (height: 100dvh) {
+    html,
+    body,
+    #root {
+      height: 100dvh;
+    }
+  }
+  body {
+    overscroll-behavior: none;
+    background-color: #a5d8f3;
+    font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    color: #151d21;
+    -webkit-font-smoothing: antialiased;
+    /* A kid will tap fast and repeatedly — stop double-tap zoom and text select. */
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  ::-webkit-scrollbar {
+    display: none;
+  }
+  button {
+    font-family: inherit;
+  }
+}
+
+@layer components {
+  /**
+   * Legibility floors.
+   *
+   * The stage is drawn at 600px tall and scaled to fit, so on a phone in
+   * landscape everything renders at ~0.65x. Design-size type of 14-16px then
+   * lands at 9-10 physical px, which a child cannot read.
+   *
+   * These classes take whichever is larger: the design size, or the size needed
+   * to clear a minimum *physical* pixel target once the stage scale is applied.
+   * On desktop the stage scale is >= 1, so the design size always wins and
+   * nothing changes there.
+   *
+   * Deliberately keyed to --stage-scale alone and NOT to FitBox's fit factor.
+   * Including fit would be a feedback loop: bigger text makes a card taller,
+   * which lowers fit, which grows the text again. Cards are compacted to keep
+   * fit at or near 1 instead.
+   */
+  .t-caption {
+    font-size: max(13px, calc(10px / var(--stage-scale, 1)));
+    line-height: 1.25;
+  }
+  .t-label {
+    font-size: max(14px, calc(11px / var(--stage-scale, 1)));
+    line-height: 1.3;
+  }
+  .t-body {
+    font-size: max(16px, calc(12px / var(--stage-scale, 1)));
+    line-height: 1.35;
+  }
+  .t-lead {
+    font-size: max(20px, calc(13px / var(--stage-scale, 1)));
+    line-height: 1.3;
+  }
+  .t-button {
+    font-size: max(22px, calc(15px / var(--stage-scale, 1)));
+    line-height: 1.2;
+  }
+
+  /* The red rotating rays behind the booth — straight from the mockup. */
+  .sunburst {
+    background: repeating-conic-gradient(from 0deg, #d11a21 0deg 15deg, #b3151c 15deg 30deg);
+  }
+
+  /* Thick yellow frame around the play area. */
+  .diamond-border {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border: 16px solid #f4c400;
+    border-radius: 2rem;
+    z-index: 20;
+  }
+
+  /* Blue shelf the items ride along. */
+  .shelf-top {
+    background: #008ce6;
+    border-top: 8px solid #5ce1e6;
+    box-shadow: 0 16px 0 #00579b;
+  }
+
+  /* Checkerboard texture on the booth base. */
+  .base-pattern {
+    background-image: linear-gradient(45deg, #00579b 25%, transparent 25%, transparent 75%, #00579b 75%, #00579b),
+      linear-gradient(45deg, #00579b 25%, transparent 25%, transparent 75%, #00579b 75%, #00579b);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+  }
+
+  /* Tactile pill button: thick border, solid offset shadow, inner gloss. */
+  .btn-carnival {
+    @apply rounded-full border-4 border-white font-display font-black text-white
+           transition-all duration-200 active:translate-y-1;
+  }
+
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+  }
+  .icon-filled {
+    font-variation-settings: 'FILL' 1;
+  }
+}
+
+/* Respect users who don't want motion: keep the game playable, drop the flourish. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-pulse-scale,
+  .animate-pulse,
+  .animate-bounce {
+    animation: none !important;
+  }
+}
